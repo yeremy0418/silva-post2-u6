@@ -52,7 +52,7 @@ mvn compile
 mvn exec:java -Dexec.mainClass=com.universidad.antipatrones.Main
 ```
 
-### Salida de ejemplo (captura textual)
+### Salida de ejemplo (referencia de salida)
 ```text
 === INICIO PRUEBAS DEL PROCESADOR ===
 
@@ -98,3 +98,11 @@ Pedido P005 procesado.
 3. `feat: implementar patron Command y SelectorEstrategia; refactorizar Main`
 
 Si tu proyecto local no tiene historial Git, primero inicializa el repositorio y reconstruye estos commits en ese orden antes de subir a GitHub.
+
+## Capturas incluidas en el repositorio
+- Captura del comando de compilacion: [captures/01-comando-compilacion.png.png](captures/01-comando-compilacion.png.png)
+- Captura de la salida de compilacion: [captures/02-salida-compile.png.png](captures/02-salida-compile.png.png)
+- Captura del comando de ejecucion: [captures/03-comando-ejecucion.png.png](captures/03-comando-ejecucion.png.png)
+- Captura de la salida de ejecucion de Main: [captures/04-salida-main.png.png](captures/04-salida-main.png.png)
+
+Estas capturas en formato PNG documentan la compilacion y la ejecucion del proyecto para un repositorio publico.
