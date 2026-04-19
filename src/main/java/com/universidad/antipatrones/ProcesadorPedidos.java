@@ -1,49 +1,21 @@
 package com.universidad.antipatrones;
 
 public class ProcesadorPedidos {
+    private final EstrategiaDescuento estrategiaVIP = new DescuentoVIP();
+    private final EstrategiaDescuento estrategiaPremium = new DescuentoPremium();
+    private final EstrategiaDescuento estrategiaEstandar = new DescuentoEstandar();
+
     public void procesarPedido(Pedido pedido) {
         System.out.println("Procesando pedido: " + pedido.getId());
 
-        double descuento = 0;
-        String tipo = pedido.getTipoCliente();
-        String promo = pedido.getCodigoPromo();
+        EstrategiaDescuento estrategia = resolverEstrategia(pedido.getTipoCliente());
+        double descuento = estrategia == null ? 0.0 : estrategia.calcular(pedido);
         double total = pedido.getTotal();
 
-        if (tipo != null) {
-            if (tipo.equals("VIP")) {
-                if (total > 1000) {
-                    descuento = 0.35;
-                    if (promo != null && promo.equals("VIPEXTRA")) {
-                        descuento = 0.45;
-                    }
-                } else if (total > 500) {
-                    descuento = 0.25;
-                    if (promo != null && promo.startsWith("VIP")) {
-                        descuento = 0.30;
-                    }
-                } else {
-                    descuento = 0.15;
-                }
-            } else if (tipo.equals("PREMIUM")) {
-                if (total > 500) {
-                    descuento = 0.20;
-                } else {
-                    descuento = 0.10;
-                    if (promo != null && promo.equals("PREM10")) {
-                        descuento = 0.15;
-                    }
-                }
-            } else {
-                if (promo != null) {
-                    if (promo.startsWith("FIRST")) {
-                        descuento = 0.08;
-                    } else if (promo.equals("SAVE5")) {
-                        descuento = 0.05;
-                    } else {
-                        descuento = 0.02;
-                    }
-                }
-            }
+        if (estrategia != null) {
+            System.out.println(" Estrategia aplicada: " + estrategia.getNombre());
+        } else {
+            System.out.println(" Estrategia aplicada: SIN_TIPO");
         }
 
         double totalConDescuento = total * (1 - descuento);
@@ -56,5 +28,21 @@ public class ProcesadorPedidos {
         }
 
         System.out.println("Pedido " + pedido.getId() + " procesado.");
+    }
+
+    private EstrategiaDescuento resolverEstrategia(String tipoCliente) {
+        if (tipoCliente == null) {
+            return null;
+        }
+
+        if ("VIP".equals(tipoCliente)) {
+            return estrategiaVIP;
+        }
+
+        if ("PREMIUM".equals(tipoCliente)) {
+            return estrategiaPremium;
+        }
+
+        return estrategiaEstandar;
     }
 }
